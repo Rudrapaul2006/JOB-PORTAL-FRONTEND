@@ -1,151 +1,203 @@
 import React, { useEffect, useState } from 'react';
-import { Table, TableBody, TableCaption, TableHead, TableHeader, TableRow, TableCell } from './ui/table';
+import {
+    Table,
+    TableBody,
+    TableHead,
+    TableHeader,
+    TableRow,
+    TableCell
+} from './ui/table';
 import axios from 'axios';
 import { applicant_end_point } from './utils/Constant';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 import { GrHide } from "react-icons/gr";
+import { LuScanEye } from 'react-icons/lu';
+import { IoIosArrowDown, IoIosArrowUp } from 'react-icons/io';
 
 let AppliedJobs = () => {
+
     let [applicant, setApplicant] = useState([]);
 
-    let [hide, setHide] = useState([]);
-    let [show, setShow] = useState([]);
-    // Handels :
+    let [hide, setHide] = useState(() => {
+        let stored = localStorage.getItem('hiddenJobs');
+        return stored ? JSON.parse(stored) : [];
+    });
+    let [show, setShow] = useState(false);
+
+    useEffect(() => {
+        localStorage.setItem('hiddenJobs', JSON.stringify(hide));
+    }, [hide]);
+
+    // Hide job
     let hideJob = (id) => {
-        setHide((prev) => [...prev, id])
-    }
+        setHide((prev) => [...new Set([...prev, id])]);
+    };
+
+    // Unhide job
     let unHideJob = (id) => {
-        setHide((prev) => prev.filter((jobId) => jobId !== id))
-    }
-    //Filters : 
-    let visibleApplicants = applicant.filter((appli) => !hide.includes(appli._id));
+        setHide((prev) => prev.filter((jobId) => jobId !== id));
+    };
+
+    // Filters
+    let visibleApplicants = applicant.filter(
+        (appli) => !hide.includes(appli._id)
+    );
 
     let hiddenApplicants = applicant.filter(
         (appli) => hide.includes(appli._id)
     );
 
-    //Fetch the applicants : 
+    // Fetch applications
     useEffect(() => {
         let fetchJob = async () => {
             try {
-                let res = await axios.get(`${applicant_end_point}/get`, { withCredentials: true });
+                let res = await axios.get(
+                    `${applicant_end_point}/get`,
+                    { withCredentials: true }
+                );
                 if (res.data.success) {
-                    // console.log(res.data.applications);
-                    setApplicant(res.data.applications)
+                    setApplicant(res.data.applications);
                 }
             } catch (error) {
-                console.log("error");
+                console.error(error);
             }
-        }
-        fetchJob()
-    }, [])
+        };
+        fetchJob();
+    }, []);
+
+    let JobDetails = ({ appli }) => (
+        <Popover>
+            <PopoverTrigger className="cursor-pointer hover:text-red-500 hover:underline">
+                View Job Details
+            </PopoverTrigger>
+            <PopoverContent className="w-80 p-4">
+                <div className="space-y-3">
+                    <h1 className="text-lg font-semibold">
+                        {appli?.job?.company?.companyName}
+                    </h1>
+
+                    <p><b>Role:</b> {appli?.job?.role}</p>
+                    <p><b>Location:</b> {appli?.job?.location}</p>
+                    <p><b>Job Type:</b> {appli?.job?.jobType}</p>
+                    <p><b>Experience:</b> {appli?.job?.experience} years</p>
+                    <p><b>Open Positions:</b> {appli?.job?.position}</p>
+                    <p><b>Salary:</b> ₹{appli?.job?.salary}</p>
+
+                    <div>
+                        <p className="font-medium">Requirements:</p>
+                        <ul className="list-disc list-inside text-sm">
+                            {appli?.job?.requirements?.map((req, i) => (
+                                <li key={i}>{req}</li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
+            </PopoverContent>
+        </Popover>
+    );
+
+    const StatusBadge = ({ status }) => (
+        <span className={`px-2 py-1 rounded-full text-sm font-medium
+            ${status === 'Pending' ? 'bg-yellow-100 text-yellow-800' :
+              status === 'Rejected' ? 'bg-red-100 text-red-800' :
+              'bg-green-100 text-green-800'}`}>
+            {status}
+        </span>
+    );
 
     return (
-        <div className="overflow-x-auto pb-7 mt-5 mx-5">
-            <Table className="w-full mb-5">
-
-                <TableHeader>
-                    <TableRow className="bg-gray-100">
-                        <TableHead className="border px-11 py-2 text-left">Date</TableHead>
-                        <TableHead className="border px-15 py-2 text-left">Company</TableHead>
-                        <TableHead className="border px-13 py-2 text-left">Job Role</TableHead>
-                        <TableHead className="border px-15 py-2 text-left">Location</TableHead>
-                        <TableHead className="border px-13 py-2 text-left">Status</TableHead>
-                        <TableHead className="border px-15 py-2 text-left">action</TableHead>
-                        <TableHead className="border px-4 py-2 text-left">Hide</TableHead>
-                    </TableRow>
-                </TableHeader>
-
-                <TableBody className="">
-                    {applicant.map((appli, index) => (
-                        <TableRow
-                            key={index}
-                            className="hover:bg-gray-50 transition-colors border-b">
-                            <TableCell className="border px-11 py-2"> {new Date(appli?.createdAt).toLocaleString()}</TableCell>
-                            <TableCell className="border px-15 py-2">{appli?.job?.company?.companyName}</TableCell>
-                            <TableCell className="border px-13 py-2">{appli?.job?.role}</TableCell>
-                            <TableCell className="border px-15 py-2">{appli?.job?.location}</TableCell>
-                            <TableCell className="border px-13 py-2">
-                                <span
-                                    className={`px-2 py-1 rounded-full text-sm font-medium ${appli.status === 'Pending'
-                                        ? 'bg-yellow-100 text-yellow-900'
-                                        : appli.status.toLowerCase() === 'rejected'
-                                            ? 'bg-red-100 text-red-800'
-                                            : 'bg-green-100 text-green-800'
-                                        }`}
-                                >
-                                    {appli.status}
-                                </span>
-                            </TableCell>
-
-                            <TableCell className="border px-11 py-2">
-                                <Popover>
-                                    <PopoverTrigger className="cursor-pointer hover:text-[red] hover:underline">View Job Details</PopoverTrigger>
-                                    <PopoverContent className="w-80 p-4">
-                                        <div className="space-y-3">
-
-                                            <h1 className="text-lg font-semibold text-gray-900">
-                                                {appli.job.companyName}
-                                            </h1>
-
-                                            <p className="text-sm text-gray-600">
-                                                <span className="font-medium">Role:</span>{' '}
-                                                {appli.job?.role}
-                                            </p>
-
-                                            <p className="text-sm text-gray-600">
-                                                <span className="font-medium">Location:</span>{' '}
-                                                {appli.job.location}
-                                            </p>
-
-                                            <p className="text-sm text-gray-600">
-                                                <span className="font-medium">Job Type:</span>{' '}
-                                                {appli.job.jobType}
-                                            </p>
-
-                                            <p className="text-sm text-gray-600">
-                                                <span className="font-medium">Experience:</span>{' '}
-                                                {appli.job.experience} years
-                                            </p>
-
-                                            <p className="text-sm text-gray-600">
-                                                <span className="font-medium">Open Positions:</span>{' '}
-                                                {appli.job.position}
-                                            </p>
-
-                                            <p className="text-sm text-gray-600">
-                                                <span className="font-medium">Salary:</span>{' '}
-                                                ₹{appli.job.salary}
-                                            </p>
-
-                                            <div>
-                                                <p className="font-medium text-sm text-gray-700 mb-1">
-                                                    Requirements:
-                                                </p>
-                                                <ul className="list-disc list-inside text-sm text-gray-600 space-y-1">
-                                                    {appli.job.requirements?.map((req, index) => (
-                                                        <li key={index}>{req}</li>
-                                                    ))}
-                                                </ul>
-                                            </div>
-                                        </div>
-                                    </PopoverContent>
-
-                                </Popover>
-                            </TableCell>
-
-                            <TableCell className="border px-4 py-2">
-                                <GrHide size={22} className='hover:text-[red] cursor-pointer' />
-                            </TableCell>
-
+        <>
+            <div className="overflow-x-auto mt-5 mx-5">
+                <Table>
+                    <TableHeader>
+                        <TableRow className="bg-gray-100">
+                            <TableHead className="border px-8">Date</TableHead>
+                            <TableHead className="border px-9">Company</TableHead>
+                            <TableHead className="border px-10">Role</TableHead>
+                            <TableHead className="border px-13">Location</TableHead>
+                            <TableHead className="border px-8">Status</TableHead>
+                            <TableHead className="border px-8">Details</TableHead>
+                            <TableHead className="border px-8">Hide</TableHead>
                         </TableRow>
-                    ))}
+                    </TableHeader>
 
-                </TableBody>
+                    <TableBody>
+                        {visibleApplicants.map((appli) => (
+                            <TableRow key={appli._id}>
+                                <TableCell className="border px-8">{new Date(appli.createdAt).toLocaleString()}</TableCell>
+                                <TableCell className="border px-9">{appli?.job?.company?.companyName}</TableCell>
+                                <TableCell className="border px-10">{appli?.job?.role}</TableCell>
+                                <TableCell className="border px-13">{appli?.job?.location}</TableCell>
+                                <TableCell className="border px-8"><StatusBadge status={appli.status} /></TableCell>
+                                <TableCell className="border px-10"><JobDetails appli={appli} /> </TableCell>
+                                <TableCell className="border px-8">
+                                    <GrHide
+                                        size={22}
+                                        className="cursor-pointer hover:text-red-500"
+                                        onClick={() => hideJob(appli._id)}
+                                    />
+                                </TableCell>
+                            </TableRow>
+                        ))}
+                    </TableBody>
+                </Table>
+            </div>
 
+            <div className="mx-5 mt-6 mb-10">
+                <button
+                    onClick={() => setShow(!show)}
+                    className="flex items-center gap-2 px-3 py-1 rounded-md font-semibold
+                        bg-gray-200 hover:bg-gray-300 cursor-pointer"
+                >
+                    {show ? 'Hide Hidden Jobs' : 'Show Hidden Jobs'}
+                    {show ? <IoIosArrowUp /> : <IoIosArrowDown />}
+                </button>
 
-            </Table>
-        </div>
+                {show && (
+                    <Table className="mt-4">
+                        <TableHeader>
+                            <TableRow className="bg-gray-100">
+                                <TableHead>Date</TableHead>
+                                <TableHead>Company</TableHead>
+                                <TableHead>Role</TableHead>
+                                <TableHead>Location</TableHead>
+                                <TableHead>Status</TableHead>
+                                <TableHead>Details</TableHead>
+                                <TableHead>Unhide</TableHead>
+                            </TableRow>
+                        </TableHeader>
+
+                        <TableBody>
+                            {hiddenApplicants.length === 0 && (
+                                <TableRow>
+                                    <TableCell colSpan={7} className="text-center py-4">
+                                        No hidden jobs
+                                    </TableCell>
+                                </TableRow>
+                            )}
+
+                            {hiddenApplicants.map((appli) => (
+                                <TableRow key={appli._id}>
+                                    <TableCell>{new Date(appli.createdAt).toLocaleString()}</TableCell>
+                                    <TableCell>{appli?.job?.company?.companyName}</TableCell>
+                                    <TableCell>{appli?.job?.role}</TableCell>
+                                    <TableCell>{appli?.job?.location}</TableCell>
+                                    <TableCell><StatusBadge status={appli.status} /></TableCell>
+                                    <TableCell><JobDetails appli={appli} /></TableCell>
+                                    <TableCell>
+                                        <LuScanEye
+                                            size={22}
+                                            className="cursor-pointer text-green-600"
+                                            onClick={() => unHideJob(appli._id)}
+                                        />
+                                    </TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                )}
+            </div>
+        </>
     );
 };
 
