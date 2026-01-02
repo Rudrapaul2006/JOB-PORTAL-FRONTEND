@@ -86,7 +86,7 @@ let CompaniesTable = () => {
             <TableHead>Logo</TableHead>
             <TableHead>Name</TableHead>
             <TableHead>Date</TableHead>
-            <TableHead>Action</TableHead>
+            <TableHead>Company Details</TableHead>
             <TableHead>Remove</TableHead>
           </TableRow>
         </TableHeader>
@@ -113,23 +113,9 @@ let CompaniesTable = () => {
                   {comp.createdAt?.split("T")[0]}
                 </TableCell>
 
-                <TableCell> 
-                  <Popover>
-                    <PopoverTrigger className="cursor-pointer">
-                      <MoreHorizontal />
-                    </PopoverTrigger>
-                    <PopoverContent
-                      onClick={() =>
-                        navigate(`/admin/companies/${comp._id}`)
-                      }
-                      className="flex w-25 justify-between gap-2 cursor-pointer"
-                    >
-                      <Edit2 size={16} className="mt-1.5"/><div className="font-semibold">Edit</div>
-                    </PopoverContent>
-                  </Popover>
-                </TableCell>
+                <TableCell className="hover:text-[red] hover:underline cursor-pointer"><button className="cursor-pointer hover:text-[red] hover:underline" onClick={() => navigate(`/admin/companies/details/${comp._id}`)} >View</button></TableCell>
 
-                <TableCell className="w-55">
+                <TableCell className="">
                   <Button
                     onClick={() => handleDelete(comp._id)}
                     className="bg-red-600 hover:bg-red-700 cursor-pointer"

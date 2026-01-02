@@ -8,9 +8,9 @@ import {
   TableRow,
 } from "../ui/table";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
-import { Edit2, MoreHorizontal, Trash2 } from "lucide-react";
-import { useDispatch, useSelector } from "react-redux";
-import { useNavigate, useParams } from "react-router-dom";
+import { MoreHorizontal, Trash2 } from "lucide-react";
+import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 import useGetAllAdminJobs from "../Hooks/useGetAllAdminJobs";
 import { Button } from "../ui/button";
 import axios from "axios";
@@ -18,41 +18,48 @@ import { job_end_point } from "../utils/Constant";
 import { toast } from "sonner";
 import { LuView } from "react-icons/lu";
 
+const AdminsJobTable = () => {
+  const { searchJobsByText, allAdminsJob } = useSelector(
+    (state) => state.job
+  );
 
-let AdminsJobTable = () => {
-  let { searchJobsByText, allAdminsJob } = useSelector((state) => state.job);
-  let [filteredJobs, setFilteredJobs] = useState([]);
-  let navigate = useNavigate();
-  
+  const [filteredJobs, setFilteredJobs] = useState([]);
+  const navigate = useNavigate();
 
-  // fetch jobs
+  // Fetch all admin jobs
   useGetAllAdminJobs();
 
-  // FILTER LOGIC
+  // 🔍 Filter jobs by Role + Company Name
   useEffect(() => {
-    let searchText = searchJobsByText?.toLowerCase() || "";
+    const searchText = searchJobsByText?.toLowerCase() || "";
 
-    let filtered = allAdminsJob.filter((job) =>
-      job.role.toLowerCase().includes(searchText)
+    const filtered = allAdminsJob.filter((job) =>
+      job.role?.toLowerCase().includes(searchText) ||
+      job.companyName?.toLowerCase().includes(searchText)
     );
 
     setFilteredJobs(filtered);
   }, [allAdminsJob, searchJobsByText]);
 
-
-  //Delete :
-  let handleDelete = async (jobId) => {
-    let conformDelete = window.confirm("Are u sure , for delete this job ?")
-    if (!conformDelete) return;
+  // ❌ Delete job
+  const handleDelete = async (jobId) => {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this job?"
+    );
+    if (!confirmDelete) return;
 
     try {
-      let res = await axios.delete(`${job_end_point}/delete/${jobId}`, { withCredentials: true })
-      if (res.data.success) {
-        toast.success(res.data.meassage)
+      const res = await axios.delete(
+        `${job_end_point}/delete/${jobId}`,
+        { withCredentials: true }
+      );
 
-        setFilteredJobs((deleteJob) =>
-          deleteJob.filter((job) => job._id !== jobId)
-        )
+      if (res.data.success) {
+        toast.success(res.data.meassage);
+
+        setFilteredJobs((prev) =>
+          prev.filter((job) => job._id !== jobId)
+        );
       }
     } catch (error) {
       toast.error("Failed to delete job");
@@ -68,6 +75,7 @@ let AdminsJobTable = () => {
             <TableHead>Role</TableHead>
             <TableHead>Date</TableHead>
             <TableHead>Action</TableHead>
+            <TableHead>View Details</TableHead>
             <TableHead>Remove</TableHead>
           </TableRow>
         </TableHeader>
@@ -75,7 +83,7 @@ let AdminsJobTable = () => {
         <TableBody>
           {filteredJobs.length === 0 ? (
             <TableRow>
-              <TableCell colSpan={4} className="text-center">
+              <TableCell colSpan={6} className="text-center">
                 No jobs registered yet ..
               </TableCell>
             </TableRow>
@@ -94,26 +102,35 @@ let AdminsJobTable = () => {
                       <MoreHorizontal />
                     </PopoverTrigger>
 
-                    <PopoverContent className="flex flex-col w-40 justify-between cursor-pointer">
-                      <div onClick={() =>
-                        navigate(`/admin/updateJob/${job._id}`)
-                      } className="flex p-1 items-center gap-4 rounded-md hover:bg-gray-300 duration-300 transition">
-                        <Edit2 size={16} className="mt-1" />
-                        <div className="font-semibold">Edit</div>
-                      </div>
-                      <div onClick={()=> navigate(`/admin/jobApplicant/${job._id}`)} className="flex gap-4 items-center p-1 rounded-md hover:bg-gray-300 duration-300 transition">
-                        <div className="mt-1"><LuView /></div>
-                        <div className="font-semibold">Applicant</div>
+                    <PopoverContent className="flex flex-col w-40 gap-2">
+                      <div
+                        onClick={() =>
+                          navigate(`/admin/jobApplicant/${job._id}`)
+                        }
+                        className="flex gap-3 items-center p-2 rounded-md hover:bg-gray-200 cursor-pointer transition"
+                      >
+                        <LuView />
+                        <span className="font-semibold">Applicants</span>
                       </div>
                     </PopoverContent>
-
                   </Popover>
                 </TableCell>
 
-                <TableCell className="w-55">
+                <TableCell>
+                  <span
+                    onClick={() =>
+                      navigate(`/admin/job/details/${job._id}`)
+                    }
+                    className="text-blue-600 hover:underline cursor-pointer"
+                  >
+                    View
+                  </span>
+                </TableCell>
+
+                <TableCell>
                   <Button
                     onClick={() => handleDelete(job._id)}
-                    className="bg-red-600 hover:bg-red-700 cursor-pointer"
+                    className="bg-red-600 hover:bg-red-700"
                   >
                     <Trash2 size={16} />
                   </Button>

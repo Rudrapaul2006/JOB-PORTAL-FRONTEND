@@ -10,6 +10,7 @@ import NavBar from '../shared/NavBar';
 import { Button } from '../ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 import { FaArrowLeft } from 'react-icons/fa';
+import { IoChevronBackOutline } from 'react-icons/io5';
 
 const AdminPostJobs = () => {
     let navigate = useNavigate();
@@ -30,7 +31,7 @@ const AdminPostJobs = () => {
     })
 
     let handleForm = (e) => {
-        setInput({ ...input, [e.target.name] : e.target.value })
+        setInput({ ...input, [e.target.name]: e.target.value })
     }
 
     let submitHandler = async (e) => {
@@ -38,7 +39,7 @@ const AdminPostJobs = () => {
         setLoading(true);
 
         try {
-            let res = await axios.post(`${job_end_point}/register`, input , {
+            let res = await axios.post(`${job_end_point}/register`, input, {
                 withCredentials: true
             })
             if (res.data.success) {
@@ -48,7 +49,7 @@ const AdminPostJobs = () => {
         } catch (err) {
             // console.log("Company fetch failed", err);
             toast.error(err.response?.data?.message || "Job posting failed"
-)
+            )
         } finally {
             setLoading(false);
         }
@@ -79,11 +80,19 @@ const AdminPostJobs = () => {
     return (
         <>
             <NavBar />
-            <div className='mx-25 mt-5'>
-                <FaArrowLeft onClick={() => navigate("/admin/jobs")} size={37} className='border border-gray-300 p-2 shadow-md rounded-2xl cursor-pointer hover:text-[red]/80 duration-300 hover:shadow-[red]/30' />
+            <div className='mx-25 mt-3'>
+                {/* <FaArrowLeft onClick={() => navigate("/admin/jobs")} size={37} className='border border-gray-300 p-2 shadow-md rounded-2xl cursor-pointer hover:text-[red]/80 duration-300 hover:shadow-[red]/30' /> */}
                 <div className='mx-auto w-180 rounded-md shadow-md border'>
 
-                    <div className='text-2xl font-bold ml-5 mt-2'>Posting Job - </div>
+                    <div className='flex flex-col'>
+                        <button
+                            onClick={() => navigate(-1)}
+                            className="p-2 ml-5 mt-3 w-fit rounded-full bg-gray-200 hover:bg-gray-300 transition cursor-pointer"
+                        >
+                            <IoChevronBackOutline size={22} className="text-gray-600" />
+                        </button>
+                        <div className='text-2xl font-bold ml-5 mt-2'>Posting new Job</div>
+                    </div>
 
                     <form onSubmit={submitHandler} className="max-w-4xl mx-auto bg-white p-5 rounded-md shadow-lg">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">

@@ -13,6 +13,7 @@ import { api_end_point } from "./utils/Constant";
 import { FaArrowLeft } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
+import { IoChevronBackOutline } from "react-icons/io5";
 
 let Profile = () => {
 
@@ -48,7 +49,13 @@ let Profile = () => {
       <NavBar />
 
       <div className="mx-25">
-        <FaArrowLeft onClick={() => navigate("/")} size={39} className=" mt-7 mb-12 border border-gray-300 p-2 shadow-md rounded-2xl cursor-pointer hover:text-[green]/90 duration-300 hover:shadow-[green]/40" />
+        {/* <FaArrowLeft onClick={() => navigate("/")} size={39} className=" mt-7 mb-12 border border-gray-300 p-2 shadow-md rounded-2xl cursor-pointer hover:text-[green]/90 duration-300 hover:shadow-[green]/40" /> */}
+        <button
+          onClick={() => navigate(-1)}
+          className="p-2 mt-7 w-fit rounded-full bg-gray-200 hover:bg-gray-300 transition cursor-pointer"
+        >
+          <IoChevronBackOutline size={22} className="text-gray-600" />
+        </button>
       </div>
 
       <div className="flex flex-col border border-gray-200 rounded-2xl shadow-sm mt-7 mx-25">
@@ -210,7 +217,7 @@ let Profile = () => {
           </div>
         </div>
       </div>
-      
+
 
       {/* Applied Jobs */}
       <div className="flex flex-col w-[82.5rem] ml-[6.5rem] mb-8 border border-gray-200 rounded-2xl shadow-sm mt-9">

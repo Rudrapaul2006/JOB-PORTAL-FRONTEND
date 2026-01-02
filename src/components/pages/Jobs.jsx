@@ -56,7 +56,7 @@ let Jobs = () => {
         <>
             <NavBar />
 
-            <div className="sticky top-16 z-10 mb-5 bg-white border-b">
+            <div className="sticky top-16 z-10 mb-5 w-[90%] mx-auto bg-white border-b">
                 <div className="h-[13vh] flex items-center px-6">
                     <div className="max-w-2xl mx-auto w-full flex rounded-full border shadow-md overflow-hidden">
                         <input

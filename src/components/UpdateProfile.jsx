@@ -9,6 +9,7 @@ import { toast } from 'sonner'
 import { Loader2 } from 'lucide-react'
 import { Button } from './ui/button'
 import { FaArrowLeft } from 'react-icons/fa'
+import { IoChevronBackOutline } from 'react-icons/io5'
 
 const UpdateProfile = () => {
     // fullname, email, phone, bio, skills, resume, instagram
@@ -76,20 +77,29 @@ const UpdateProfile = () => {
             <NavBar />
 
             <div className="mx-25">
-                <FaArrowLeft onClick={() => navigate("/")} size={39} className=" mt-7 border border-gray-300 p-2 shadow-md rounded-2xl cursor-pointer hover:text-[green]/90 duration-300 hover:shadow-[green]/40" />
+                {/* <FaArrowLeft onClick={() => navigate("/")} size={39} className=" mt-7 border border-gray-300 p-2 shadow-md rounded-2xl cursor-pointer hover:text-[green]/90 duration-300 hover:shadow-[green]/40" /> */}
             </div>
 
             <div className='mx-25 mt-5'>
 
-                <div className="mx-auto max-w-3xl py-4 px-7 bg-white rounded-2xl shadow-md border border-gray-200">
+                <div className="mx-auto max-w-3xl py-4 px-7 pb-7 bg-white rounded-2xl shadow-md border border-gray-200">
 
-                    <div className="mb-6 text-center">
+                    <div className='flex flex-col'>
+                        <button
+                            onClick={() => navigate(-1)}
+                            className="p-2 mt-7 w-fit rounded-full bg-gray-200 hover:bg-gray-300 transition cursor-pointer"
+                        >
+                            <IoChevronBackOutline size={22} className="text-gray-600" />
+                        </button>
+
+                        <div className="mb-6 text-center">
                         <h1 className="text-2xl font-semibold text-gray-800">
                             Edit Your Profile
                         </h1>
                         <p className="text-sm text-gray-500 mt-1">
                             Update your personal information
                         </p>
+                    </div>
                     </div>
 
                     <form onSubmit={submitHandler} className="grid grid-cols-2 gap-5">
@@ -203,7 +213,7 @@ const UpdateProfile = () => {
                                 className="w-full mt-2 bg-emerald-600 text-white rounded-lg py-2.5
                                            font-semibold hover:bg-emerald-700 active:scale-95
                                            transition-all duration-300
-                                           flex items-center justify-center gap-2">
+                                           flex items-center justify-center gap-2 cursor-pointer">
                                 {loading ? (
                                     <>
                                         <Loader2 className="h-5 w-5 animate-spin" />

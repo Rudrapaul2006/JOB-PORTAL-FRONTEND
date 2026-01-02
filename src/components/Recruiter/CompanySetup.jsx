@@ -9,6 +9,7 @@ import { companies_end_point } from '../utils/Constant';
 import { FaArrowLeft } from "react-icons/fa6";
 import { useSelector } from 'react-redux';
 import useGetAllCompanies from '../Hooks/useGetAllCompanies';
+import { IoChevronBackOutline } from 'react-icons/io5';
 
 let CompanySetup = () => {
   let [input, setInput] = useState({
@@ -23,7 +24,7 @@ let CompanySetup = () => {
   useGetAllCompanies(params.id);
   let [loading, setLoading] = useState(false);
   let navigate = useNavigate();
-  
+
 
   // Text input handler
   let formSubmitHandler = (e) => {
@@ -49,18 +50,18 @@ let CompanySetup = () => {
       return;
     }
 
-    // let formdata = new FormData();
-    // formdata.append("companyName", input.companyName);
-    // formdata.append("description", input.description);
-    // formdata.append("website", input.website);
-    // formdata.append("location", input.location);
-    // formdata.append("file", input.logo);
+    let formdata = new FormData();
+    formdata.append("companyName", input.companyName);
+    formdata.append("description", input.description);
+    formdata.append("website", input.website);
+    formdata.append("location", input.location);
+    formdata.append("file", input.logo);
 
     try {
       setLoading(true);
       let res = await axios.put(
         `${companies_end_point}/update/${params.id}`,
-        input,
+        formdata,
         {
           headers: { "Content-Type": "multipart/form-data" },
           withCredentials: true,
@@ -69,10 +70,12 @@ let CompanySetup = () => {
 
       if (res.data.success) {
         toast.success(res.data.message);
-        navigate("/admin/companies");
+        navigate(-1);
       }
     } catch (error) {
       toast.error(error?.data?.message || "Company update failed ..");
+      console.log(error);
+
     } finally {
       setLoading(false);
     }
@@ -83,15 +86,23 @@ let CompanySetup = () => {
       <NavBar />
 
       <div className='mx-25 mt-10 flex'>
-        <FaArrowLeft onClick={() => navigate("/admin/companies")} size={37} className='border border-gray-300 p-2 shadow-md rounded-2xl cursor-pointer hover:text-[red]/80 duration-300 hover:shadow-[red]/30' />
+        {/* <FaArrowLeft onClick={() => navigate(-1)} size={37} className='border border-gray-300 p-2 shadow-md rounded-2xl cursor-pointer hover:text-[red]/80 duration-300 hover:shadow-[red]/30' /> */}
       </div>
 
       <div className="mx-auto shadow-lg p-8 w-180 mt-7 rounded-md">
 
-      <div className=" text-2xl mb-10 font-bold ">Company Setup -</div>
-      
+        <div className='flex flex-col'>
+          <button
+            onClick={() => navigate(-1)}
+            className=" h-fit w-fit p-2 rounded-full bg-gray-200 hover:bg-gray-300 transition cursor-pointer"
+          >
+            <IoChevronBackOutline size={22} className="text-gray-600" />
+          </button>
+          <div className=" text-2xl w-fit mb-8 font-bold mt-4">Update Details</div>
+        </div>
+
         <form onSubmit={submithandler}>
-          
+
           <div className="grid grid-cols-2 gap-8">
 
             <div className="flex flex-col gap-2">

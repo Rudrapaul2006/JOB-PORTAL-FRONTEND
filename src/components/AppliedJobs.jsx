@@ -157,13 +157,13 @@ let AppliedJobs = () => {
                     <Table className="mt-4">
                         <TableHeader>
                             <TableRow className="bg-gray-100">
-                                <TableHead>Date</TableHead>
-                                <TableHead>Company</TableHead>
-                                <TableHead>Role</TableHead>
-                                <TableHead>Location</TableHead>
-                                <TableHead>Status</TableHead>
-                                <TableHead>Details</TableHead>
-                                <TableHead>Unhide</TableHead>
+                                <TableHead className="border">Date</TableHead>
+                                <TableHead className="border">Company</TableHead>
+                                <TableHead className="border">Role</TableHead>
+                                <TableHead className="border">Location</TableHead>
+                                <TableHead className="border">Status</TableHead>
+                                <TableHead className="border">Details</TableHead>
+                                <TableHead className="border">Unhide</TableHead>
                             </TableRow>
                         </TableHeader>
 
@@ -178,13 +178,13 @@ let AppliedJobs = () => {
 
                             {hiddenApplicants.map((appli) => (
                                 <TableRow key={appli._id}>
-                                    <TableCell>{new Date(appli.createdAt).toLocaleString()}</TableCell>
-                                    <TableCell>{appli?.job?.company?.companyName}</TableCell>
-                                    <TableCell>{appli?.job?.role}</TableCell>
-                                    <TableCell>{appli?.job?.location}</TableCell>
-                                    <TableCell><StatusBadge status={appli.status} /></TableCell>
-                                    <TableCell><JobDetails appli={appli} /></TableCell>
-                                    <TableCell>
+                                    <TableCell className="border">{new Date(appli.createdAt).toLocaleString()}</TableCell>
+                                    <TableCell className="border">{appli?.job?.company?.companyName}</TableCell>
+                                    <TableCell className="border">{appli?.job?.role}</TableCell>
+                                    <TableCell className="border">{appli?.job?.location}</TableCell>
+                                    <TableCell className="border"><StatusBadge status={appli.status} /></TableCell>
+                                    <TableCell className="border"><JobDetails appli={appli} /></TableCell>
+                                    <TableCell className="border">
                                         <LuScanEye
                                             size={22}
                                             className="cursor-pointer text-green-600"

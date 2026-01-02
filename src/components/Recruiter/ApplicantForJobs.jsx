@@ -19,6 +19,7 @@ import {
     SelectValue,
 } from "../ui/select";
 import { FaArrowLeft } from "react-icons/fa";
+import { IoChevronBackOutline } from "react-icons/io5";
 
 let ApplicantForJobs = () => {
     let navigate = useNavigate();
@@ -75,7 +76,13 @@ let ApplicantForJobs = () => {
             <NavBar />
 
             <div className="mx-25 mt-9">
-                <FaArrowLeft onClick={() => navigate("/admin/jobs")} size={37} className='border border-gray-300 p-2 shadow-md rounded-2xl cursor-pointer hover:text-[red]/80 duration-300 hover:shadow-[red]/30' />
+                {/* <FaArrowLeft onClick={() => navigate("/admin/jobs")} size={37} className='border border-gray-300 p-2 shadow-md rounded-2xl cursor-pointer hover:text-[red]/80 duration-300 hover:shadow-[red]/30' /> */}
+                <button
+                    onClick={() => navigate(-1)}
+                    className="p-2  w-fit rounded-full bg-gray-200 hover:bg-gray-300 transition cursor-pointer"
+                >
+                    <IoChevronBackOutline size={22} className="text-gray-600" />
+                </button>
                 <Table className="mt-7">
                     <TableHeader>
                         <TableRow>

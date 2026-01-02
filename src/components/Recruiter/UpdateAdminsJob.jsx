@@ -6,9 +6,10 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Button } from '../ui/button';
 import { FaArrowLeft } from 'react-icons/fa';
+import { IoChevronBackOutline } from 'react-icons/io5';
 
 const UpdateAdminsJob = () => {
-    let [input , setInput] = useState({
+    let [input, setInput] = useState({
         role: "",
         description: "",
         requirements: "",
@@ -22,11 +23,11 @@ const UpdateAdminsJob = () => {
 
     let params = useParams();
     let navigate = useNavigate();
-    
-    let [loading ,setLoading] = useState("");
+
+    let [loading, setLoading] = useState("");
 
     let handleForm = async (e) => {
-        setInput({...input , [e.target.name] : e.target.value});
+        setInput({ ...input, [e.target.name]: e.target.value });
     }
 
     let fileHandler = async (e) => {
@@ -34,37 +35,46 @@ const UpdateAdminsJob = () => {
         setLoading(true);
 
         if (
-              !input.role &&
-              !input.description &&
-              !input.requirements
-            ) {
-              toast.error("Fill atleast one ..");
-              return;
-            }
+            !input.role &&
+            !input.description &&
+            !input.requirements
+        ) {
+            toast.error("Fill atleast one ..");
+            return;
+        }
 
         try {
-            let res = await axios.put(`${job_end_point}/update/${params.id}` , input , {
-                withCredentials : true
+            let res = await axios.put(`${job_end_point}/update/${params.id}`, input, {
+                withCredentials: true
             })
 
-            if(res.data.success){
+            if (res.data.success) {
                 toast.success(res.data.meassage || "Job update successful ..");
-                navigate("/admin/jobs");
+                navigate(-1);
             }
         } catch (error) {
-            console.log("something error .." , error);
+            console.log("something error ..", error);
         } finally {
             setLoading(false);
         }
-    } 
+    }
 
-  return (
-    <>
-      <NavBar/>
+    return (
+        <>
+            <NavBar />
             <div className='mx-25 mt-7'>
-                <FaArrowLeft onClick={() => navigate("/admin/jobs")} size={37} className='border border-gray-300 p-2 shadow-md rounded-2xl cursor-pointer hover:text-[red]/80 duration-300 hover:shadow-[red]/30' />
+                {/* <FaArrowLeft onClick={() => navigate(-1)} size={37} className='border border-gray-300 p-2 shadow-md rounded-2xl cursor-pointer hover:text-[red]/80 duration-300 hover:shadow-[red]/30' /> */}
                 <div className='mx-auto w-180 rounded-md shadow-md border'>
-                    <div className='text-2xl font-bold ml-5 mt-3'>Update Job - </div>
+
+                    <div className='flex flex-col'>
+                        <button
+                            onClick={() => navigate(-1)}
+                            className="ml-5 mt-4 h-fit w-fit p-2 rounded-full bg-gray-200 hover:bg-gray-300 transition cursor-pointer"
+                        >
+                            <IoChevronBackOutline size={22} className="text-gray-600" />
+                        </button>
+                        <div className='text-2xl font-bold mb-5 ml-5 mt-3'>Update Details </div>
+                    </div>
 
                     <form onSubmit={fileHandler} className="max-w-4xl mx-auto bg-white p-5 rounded-md shadow-lg">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -199,17 +209,17 @@ const UpdateAdminsJob = () => {
                  focus:outline-none focus:ring-2 focus:ring-blue-500
                  transition cursor-pointer"
                             >
-                                Edit Job
+                                Update
                             </button>
                         </div>
 
-                        
+
                     </form>
 
                 </div>
             </div>
-    </>
-  )
+        </>
+    )
 }
 
 export default UpdateAdminsJob

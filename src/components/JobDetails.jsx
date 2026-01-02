@@ -124,7 +124,7 @@ let JobDetails = () => {
 
         <div className="lg:col-span-2 bg-white border  rounded-lg p-6">
           <button
-            onClick={() => navigate("/jobs")}
+            onClick={() => navigate(-1)}
             className="flex items-center gap-2 text-sm text-gray-600 mb-4"
           >
             <div className="p-1 border border-gray-200 bg-gray-100 rounded-lg cursor-pointer hover:bg-gray-200 duration-300 "><IoChevronBackOutline size={22} /></div>

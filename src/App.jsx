@@ -14,6 +14,8 @@ import AdminPostJobs from './components/Recruiter/AdminPostJobs';
 import UpdateAdminsJob from './components/Recruiter/UpdateAdminsJob';
 import ApplicantForJobs from './components/Recruiter/ApplicantForJobs';
 import UpdateProfile from './components/UpdateProfile';
+import AdminJobDetails from './components/Recruiter/AdminJobDetails';
+import CompaniesDetails from './components/Recruiter/CompaniesDetails';
 
 
 function App() {
@@ -35,10 +37,12 @@ function App() {
       
       {/* // Recruiter Routes : */}
         <Route path='/admin/companies' element={<Companies />} />   
+        <Route path='/admin/companies/details/:id' element={<CompaniesDetails/>} />   
         <Route path='/admin/companies/:id' element={<CompanySetup />} /> 
         <Route path='/admin/create/company' element={<CompaniesCreate />} />
         <Route path='/admin/jobs' element={<AdminJobs />} />
         <Route path='/admin/postNewjob' element={<AdminPostJobs />} />
+        <Route path='/admin/job/details/:id' element={<AdminJobDetails />} />
         <Route path='/admin/updateJob/:id' element={<UpdateAdminsJob />} />
         <Route path='/admin/jobApplicant/:id' element={<ApplicantForJobs />} />
       </Routes>

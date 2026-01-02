@@ -20,7 +20,7 @@ const Footer = () => {
           <ul className=" text-gray-400 text-sm">
             <Link to="/"><li className="hover:text-white cursor-pointer mb-2">Home</li></Link>
             <Link to="/jobs" ><li className="hover:text-white cursor-pointer mb-2">Jobs</li></Link>
-            <Link to="/browse"><li className="hover:text-white cursor-pointer mb-2">Browse</li></Link>
+            {/* <Link to="/browse"><li className="hover:text-white cursor-pointer mb-2">Browse</li></Link> */}
             <li className="hover:text-white cursor-pointer mb-2">Blog</li>
             <li className="hover:text-white cursor-pointer ">Contact</li>
           </ul>
