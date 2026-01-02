@@ -51,7 +51,7 @@ let Profile = () => {
       <div className="mx-25">
         {/* <FaArrowLeft onClick={() => navigate("/")} size={39} className=" mt-7 mb-12 border border-gray-300 p-2 shadow-md rounded-2xl cursor-pointer hover:text-[green]/90 duration-300 hover:shadow-[green]/40" /> */}
         <button
-          onClick={() => navigate(-1)}
+          onClick={() => navigate("/")}
           className="p-2 mt-7 w-fit rounded-full bg-gray-200 hover:bg-gray-300 transition cursor-pointer"
         >
           <IoChevronBackOutline size={22} className="text-gray-600" />
