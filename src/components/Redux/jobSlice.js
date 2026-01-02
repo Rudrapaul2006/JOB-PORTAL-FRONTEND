@@ -8,7 +8,7 @@ let jobSlice = createSlice({
     allAdminsJob: [],
     singleJob: null,
     searchJobsByText: "",
-    searchQuery: ""
+    searchJobs:""
   },
   reducers: {
     setalljobs: (state, action) => {
@@ -23,12 +23,12 @@ let jobSlice = createSlice({
     setSearchJobsByText: (state, action) => {
       state.searchJobsByText = action.payload;
     },
-    setSearchQuery: (state, action) => {
+    setSearchJobs: (state, action) => {
       state.searchJobsByText = action.payload;
-    },
+    }
 
   },
 });
 
-export let { setalljobs, setSingleJob, setAllAdminsJob, setSearchJobsByText, setSearchQuery} = jobSlice.actions;
+export let { setalljobs, setSingleJob, setAllAdminsJob, setSearchJobsByText , setSearchJobs} = jobSlice.actions;
 export default jobSlice.reducer;

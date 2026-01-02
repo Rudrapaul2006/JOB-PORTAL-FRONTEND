@@ -4,35 +4,32 @@ import { RadioGroup, RadioGroupItem } from './ui/radio-group'
 let filterData = [
   {
     filterType :  "Location",
-    array : ["Delhi NCR" , "Bangalore" , "Kolkata" , "Pune" , "Mumbai"],
+    array : ["Delhi" , "Bangalor" , "Kolkata" , "Pune" , "Mumbai"],
   },
   {
     filterType : "Industry",
-    array : ["Frontend Devoloper" , "backend Devoloper" , "Graphic Designer"]
+    array : ["Frontend Devoloper" , "Backend Devoloper" , "Graphic Designer"]
   },
-  {
-    filterType : "Salary",
-    array : ["0 - 40k" , "40k - 80k" , "80k - 120k" , "120k - 150k" , "150k up"]
-  }
+  // {
+  //   filterType : "Salary",
+  //   array : ["0 - 40k" , "40k - 80k" , "80k - 120k" , "120k - 150k" , "150k up"]
+  // }
 ]
 
 // Jobs page job job filter : [Link with jobs page]
-const FilterdCard = () => {
+let FilterdCard = () => {
 
   return (
-    <div className='flex flex-col'>
-       <div className='mb-5'><h1 className='font-bold text-xl'><span className='text-[green]'>Filter</span> <span className='text-[red]'>Jobs</span></h1></div>
+    <div className='flex flex-col border-r-2 h-[75%] border-b-2 w-[90%]'>
+       <div className='mb-10'><h1 className='font-bold text-xl'><span className='text-[green]'>Filter</span> <span className='text-[red]'>Jobs</span></h1></div>
 
-       {/* <hr className="my-4 h-[2px] w-[90%] bg-gradient-to-r from-green-500 to-red-500 border-0 rounded-full" /> */}
-
-
-        <div className='mt-7'>
+        <div className=''>
           <RadioGroup>
           {
           filterData.map((item , index) => (
             <div className='' key={index}>
               <div className='mb-3'>
-                <h1 className='mb-2 text-[black]/80 font-semibold '>{item.filterType}</h1>
+                <h1 className='mb-3 text-[black]/80 font-bold '>{item.filterType}</h1>
                 <hr className="my-3 border-t-1 border-gray-400 rounded-full w-3/4" />
 
 

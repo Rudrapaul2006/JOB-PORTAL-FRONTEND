@@ -1,43 +1,87 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import NavBar from '../shared/NavBar'
-import FilterdCard from '../FilterdCard'
 import Job from '../Job'
-import Footer from '../Footer'
-import { useSelector } from 'react-redux'
-import { all } from 'axios'
-import JobDetails from '../JobDetails'
-import GetAllJobs from '../Hooks/GetAllJobs'
+import { useDispatch, useSelector } from 'react-redux'
+import { CiSearch } from 'react-icons/ci'
+import axios from 'axios'
+import { api_end_point } from '../utils/Constant'
+import { setalljobs } from '../Redux/jobSlice'
 
-// let jobArray = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
 
-// (Jobs) page jobs -
-const Jobs = () => {
-    GetAllJobs();
+let Jobs = () => {
+    let dispatch = useDispatch();
     let { alljobs } = useSelector((state) => state.job);
+
+    let [input, setInput] = useState("");
+    let [filteredJobs, setFilteredJobs] = useState([]);
+
+   //All Job fetching :
+    useEffect(() => {
+        let getAllJobs = async () => {
+            try {
+                let res = await axios.get(`${api_end_point}/job/get`, {
+                    withCredentials: true,
+                });
+
+                if (res.data.success) {
+                    dispatch(setalljobs(res.data.jobs));
+                }
+            } catch (error) {
+                console.error("Error fetching jobs:", error);
+            }
+        };
+
+        getAllJobs();
+    }, [dispatch]);
+
+
+    useEffect(() => {
+        let searchText = input.toLowerCase();
+
+        if (!searchText) {
+            setFilteredJobs(alljobs);
+            return;
+        }
+
+        let filtered = alljobs.filter((job) =>
+            job?.role?.toLowerCase().includes(searchText) ||
+            job?.companyName?.toLowerCase().includes(searchText) ||
+            job?.location?.toLowerCase().includes(searchText)
+        );
+
+        setFilteredJobs(filtered);
+    }, [alljobs, input]);
+
     return (
         <>
             <NavBar />
 
-            <div className="flex mx-25 gap-3 mt-6">
-
-                <div className="w-54 h-[80vh] rounded-md sticky top-22">
-                    <FilterdCard />
+            <div className="sticky top-16 z-10 mb-5 bg-white border-b">
+                <div className="h-[13vh] flex items-center px-6">
+                    <div className="max-w-2xl mx-auto w-full flex rounded-full border shadow-md overflow-hidden">
+                        <input
+                            value={input}
+                            onChange={(e) => setInput(e.target.value)}
+                            placeholder="Find your dream job..."
+                            className="w-full px-6 py-3 outline-none"
+                        />
+                        <button className="px-6 bg-emerald-500 text-white">
+                            <CiSearch size={26} />
+                        </button>
+                    </div>
                 </div>
+            </div>
 
-                <div className="flex-1 border-none">
-                    {alljobs.length <= 0 ? (
-                        <span className="text-gray-500 text-lg font-medium">Job not found</span>
-                    ) : (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
-                            {alljobs.map((job) => (
-                                <div key={job._id}>
-                                    <Job job={job} />
-                                </div>
-                            ))}
-                        </div>
-                    )}
-                </div>
-
+            <div className="mx-25">
+                {filteredJobs.length === 0 ? (
+                    <p className="text-gray-500">Job not found</p>
+                ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                        {filteredJobs.map((job) => (
+                            <Job key={job._id} job={job} />
+                        ))}
+                    </div>
+                )}
             </div>
         </>
     )

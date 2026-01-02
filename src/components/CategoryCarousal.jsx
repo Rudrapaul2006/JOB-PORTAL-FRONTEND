@@ -9,7 +9,6 @@ import {
 } from "./ui/carousel";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { setSearchQuery } from "./Redux/jobSlice";
 
 
 let categories = [

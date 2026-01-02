@@ -2,7 +2,6 @@ import React, { useState } from 'react'
 import { CiSearch } from "react-icons/ci";
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import { setSearchQuery } from './Redux/jobSlice';
 
 const HeroSection = () => {
     // let [query , setQuery] = useState("");

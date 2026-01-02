@@ -6,11 +6,10 @@ import { setalljobs } from '../Redux/jobSlice'
 
 const GetAllJobs = () => {
     let dispatch = useDispatch();
-    let {searchQuery} = useSelector((state) => state.job)
     useEffect(() => {
         let getAllJobs = async () => {
             try {
-                let res = await axios.get(`${api_end_point}/job/get?keyword=${searchQuery}`, {
+                let res = await axios.get(`${api_end_point}/job/get`, {
                     withCredentials: true,
                 })
 
@@ -18,7 +17,7 @@ const GetAllJobs = () => {
                     dispatch(setalljobs(res.data.jobs))
                 }
             } catch (error) {
-                // console.log("Error while fetching all jobs:", error);
+                console.log("Error while fetching all jobs:", error);
             }
         }
         getAllJobs()

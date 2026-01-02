@@ -226,11 +226,6 @@ let JobDetails = () => {
             </Button>
           )}
 
-          {/* <div>
-            <Button onClick={handleApplyCancel}>
-              Cancel
-            </Button>
-          </div> */}
 
         </div>
       </div>
