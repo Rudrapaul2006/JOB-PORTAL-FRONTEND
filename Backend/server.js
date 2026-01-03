@@ -1,56 +1,60 @@
-import express from 'express';
-import mongoose from 'mongoose';
-import dotenv from 'dotenv';
-import chalk from 'chalk';
-import cookieParser from 'cookie-parser';
-import cors from 'cors';
+import express from "express";
+import dotenv from "dotenv";
+import chalk from "chalk";
+import cookieParser from "cookie-parser";
+import cors from "cors";
+import path from "path";
+import { fileURLToPath } from "url";
 
-//User's Route :
-import userRoute from './routes/User.route.js';
-import companyRoute from './routes/Company.route.js';
-import jobRoute from './routes/Job.route.js';
-import applicationRoute from './routes/Application.route.js';
+import userRoute from "./routes/User.route.js";
+import companyRoute from "./routes/Company.route.js";
+import jobRoute from "./routes/Job.route.js";
+import applicationRoute from "./routes/Application.route.js";
+import { DBConnect } from "./DBconnection.js";
 
-let server = express();
 dotenv.config();
+let server = express();
 
+// dirname -
+let __filename = fileURLToPath(import.meta.url);
+let __dirname = path.dirname(__filename);
 
-// DataBase Connection : 
-mongoose.connect(process.env.Mongo_Url , {
-    dbName : "Job_Portal",
-}).then(() => {
-    console.log(chalk.bgBlack.cyan("MongoDB Connected ..."))
-}).catch((Error) => {
-    console.error(Error);
-})
+// DB
+DBConnect();
 
-
-//Middlewire's : 
+// middlewares
 server.use(express.json());
-server.use(express.urlencoded({extended : true}));
+server.use(express.urlencoded({ extended: true }));
 server.use(cookieParser());
-let corsConstant = { 
-    origin : "http://localhost:5173",
+
+server.use(
+  cors({
+    origin: "http://localhost:5173",
     credentials: true,
-}
-server.use(cors(corsConstant));
+  })
+);
+
+// ✅ API ROUTES FIRST
+server.use("/api/user", userRoute);
+server.use("/api/company", companyRoute);
+server.use("/api/job", jobRoute);
+server.use("/api/application", applicationRoute);
+
+// ✅ FRONTEND SERVE AFTER API
+server.use(
+  express.static(path.resolve(__dirname, "..", "Frontend", "dist"))
+);
+
+server.use((req, res) => {
+  res.sendFile(
+    path.resolve(__dirname, "..", "Frontend", "dist", "index.html")
+  );
+});
 
 
-//Basic Route :
-server.get('/' , (req , res) => {
-    res.send("api is Working ...")  
-})
-
-
-// //User Routes :
-server.use("/api/user" , userRoute);
-server.use("/api/company" , companyRoute);
-server.use("/api/job" , jobRoute);
-server.use("/api/application" , applicationRoute);
-
-//Server.s Port :
-let port = process.env.PORT || 8000;
-server.listen(port , () => {
-    console.log(chalk.green.bgYellow.bold(`Server Running At Port : http://localhost:${port}`));
-})
- 
+const PORT = process.env.PORT || 8000;
+server.listen(PORT, () => {
+  console.log(
+    chalk.green.bold(`🚀 Server running at http://localhost:${PORT}`)
+  );
+});
