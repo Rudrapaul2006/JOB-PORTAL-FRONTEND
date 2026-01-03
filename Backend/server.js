@@ -1,11 +1,11 @@
+// server.js
 import express from "express";
 import dotenv from "dotenv";
-import chalk from "chalk";
 import cookieParser from "cookie-parser";
 import cors from "cors";
-import path from "path";
-import { fileURLToPath } from "url";
+import chalk from "chalk";
 
+// Routes
 import userRoute from "./routes/User.route.js";
 import companyRoute from "./routes/Company.route.js";
 import jobRoute from "./routes/Job.route.js";
@@ -13,48 +13,37 @@ import applicationRoute from "./routes/Application.route.js";
 import { DBConnect } from "./DBconnection.js";
 
 dotenv.config();
-let server = express();
 
-// dirname -
-let __filename = fileURLToPath(import.meta.url);
-let __dirname = path.dirname(__filename);
+const app = express();
+const PORT = process.env.PORT || 8000;
 
-// DB
-DBConnect();
+// Middlewares
+app.use(express.json()); 
+app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
 
-// middlewares
-server.use(express.json());
-server.use(express.urlencoded({ extended: true }));
-server.use(cookieParser());
-
-server.use(
+app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: "http://localhost:5173", // frontend Vite URL
     credentials: true,
   })
 );
 
-// ✅ API ROUTES FIRST
-server.use("/api/user", userRoute);
-server.use("/api/company", companyRoute);
-server.use("/api/job", jobRoute);
-server.use("/api/application", applicationRoute);
+// Routes middleware
+app.use("/api/user", userRoute);
+app.use("/api/company", companyRoute);
+app.use("/api/job", jobRoute);
+app.use("/api/application", applicationRoute);
 
-// ✅ FRONTEND SERVE AFTER API
-server.use(
-  express.static(path.resolve(__dirname, "..", "Frontend", "dist"))
-);
-
-server.use((req, res) => {
-  res.sendFile(
-    path.resolve(__dirname, "..", "Frontend", "dist", "index.html")
-  );
+// Root route
+app.get("/", (req, res) => {
+  res.send("Job Portal Backend is running 🚀");
 });
 
+// MongoDB connection
+DBConnect();
 
-const PORT = process.env.PORT || 8000;
-server.listen(PORT, () => {
-  console.log(
-    chalk.green.bold(`🚀 Server running at http://localhost:${PORT}`)
-  );
+app.listen(PORT, () => {
+  console.log(chalk.green.bold(`🚀 Server running on port ${PORT}`));
 });
+

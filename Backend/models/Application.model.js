@@ -1,5 +1,4 @@
-    import mongoose, { Types } from "mongoose";
-
+    import mongoose from "mongoose";
     let applicationSchema = new mongoose.Schema({
         job :{
             type : mongoose.Schema.Types.ObjectId,
