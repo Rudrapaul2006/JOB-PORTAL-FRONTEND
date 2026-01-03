@@ -4,7 +4,7 @@ import Job from '../Job'
 import { useDispatch, useSelector } from 'react-redux'
 import { CiSearch } from 'react-icons/ci'
 import axios from 'axios'
-import { api_end_point } from '../utils/Constant'
+import { api_end_point, job_end_point } from '../utils/Constant'
 import { setalljobs } from '../Redux/jobSlice'
 
 
@@ -19,7 +19,7 @@ let Jobs = () => {
     useEffect(() => {
         let getAllJobs = async () => {
             try {
-                let res = await axios.get(`${api_end_point}/job/get`, {
+                let res = await axios.get(`${job_end_point}/get`, {
                     withCredentials: true,
                 });
 

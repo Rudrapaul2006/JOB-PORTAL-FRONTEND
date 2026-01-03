@@ -37,7 +37,7 @@ let ApplicantForJobs = () => {
 
                 if (res.data.success) {
                     setApplicants(res.data.applicants);
-                    console.log(res.data);
+                    // console.log(res.data);
 
                 }
             } catch (error) {
@@ -51,7 +51,7 @@ let ApplicantForJobs = () => {
     let updateHandler = async (applicationId, status) => {
         // if (!applicationId || !status) return;
         try {
-            let res = await axios.put(`http://localhost:3000/api/application/status/update/${applicationId}`,
+            let res = await axios.put(`${applicant_end_point}/status/update/${applicationId}`,
                 { status },
                 { withCredentials: true }
             )

@@ -57,7 +57,7 @@ const UpdateProfile = () => {
                 let res = await axios.put(`${api_end_point}/user/update`, formdata, { withCredentials: true })
 
                 if (res.data.success) {
-                    console.log(res.data);
+                    // console.log(res.data);
                     toast.success("Update Successfull")
                     dispatch(setUser(res.data.user))
                     navigate("/profile");

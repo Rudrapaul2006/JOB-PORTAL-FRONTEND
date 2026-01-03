@@ -29,7 +29,7 @@ const AdminsJobTable = () => {
   // Fetch all admin jobs
   useGetAllAdminJobs();
 
-  // 🔍 Filter jobs by Role + Company Name
+  // Filter jobs by Role + Company Name
   useEffect(() => {
     const searchText = searchJobsByText?.toLowerCase() || "";
 
@@ -41,7 +41,7 @@ const AdminsJobTable = () => {
     setFilteredJobs(filtered);
   }, [allAdminsJob, searchJobsByText]);
 
-  // ❌ Delete job
+  // Delete job
   const handleDelete = async (jobId) => {
     const confirmDelete = window.confirm(
       "Are you sure you want to delete this job?"

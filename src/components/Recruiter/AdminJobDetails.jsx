@@ -4,6 +4,7 @@ import axios from 'axios';
 import { useNavigate, useParams } from 'react-router-dom';
 import { IoChevronBackOutline } from 'react-icons/io5';
 import { Edit2 } from 'lucide-react';
+import { job_end_point } from '../utils/Constant';
 
 const AdminJobDetails = () => {
     let params = useParams();
@@ -16,7 +17,7 @@ const AdminJobDetails = () => {
     useEffect(() => {
         let fetchDetails = async () => {
             try {
-                let res = await axios.get(`http://localhost:3000/api/job/get/${jobId}`, { withCredentials: true });
+                let res = await axios.get(`${job_end_point}/get/${jobId}`, { withCredentials: true });
                 if (res.data.success) {
                     // console.log(res.data.job);
                     setJobDetails(res.data.job)

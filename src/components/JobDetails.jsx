@@ -4,7 +4,7 @@ import { IoChevronBackOutline } from "react-icons/io5";
 import { useNavigate, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
-import { api_end_point, applicant_end_point } from "./utils/Constant";
+import { api_end_point, applicant_end_point, job_end_point } from "./utils/Constant";
 import { setSingleJob } from "./Redux/jobSlice";
 import { toast } from "sonner";
 import NavBar from "./shared/NavBar";
@@ -22,12 +22,12 @@ let JobDetails = () => {
     let fetchJobAndApplicants = async () => {
       try {
         let jobRes = await axios.get(
-          `${api_end_point}/job/get/${jobId}`,
+          `${job_end_point}/get/${jobId}`,
           { withCredentials: true }
         );
 
         let appRes = await axios.get(
-          `${api_end_point}/application/applicants/${jobId}`,
+          `${applicant_end_point}/applicants/${jobId}`,
           { withCredentials: true }
         );
 
@@ -63,7 +63,7 @@ let JobDetails = () => {
 
     try {
       let res = await axios.post(
-        `${api_end_point}/application/apply/${jobId}`,
+        `${applicant_end_point}/apply/${jobId}`,
         {},
         { withCredentials: true }
       );
@@ -91,7 +91,7 @@ let JobDetails = () => {
   let handleApplyCancel = async () => {
     try {
       let res = await axios.delete(
-        `http://localhost:3000/api/application/delete/${jobId}`,
+        `${applicant_end_point}/delete/${jobId}`,
         { withCredentials: true }
       );
 

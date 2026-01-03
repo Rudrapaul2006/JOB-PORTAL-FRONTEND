@@ -20,7 +20,7 @@ const useGetAllCompanies = () => {
                 dispatch(setCompanies(res.data.company));     
             }   
 
-            console.log(res.data.company);
+            // console.log(res.data.company);
             
         };
 

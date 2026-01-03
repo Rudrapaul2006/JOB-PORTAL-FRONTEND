@@ -4,6 +4,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import axios from 'axios';
 import { Edit2 } from 'lucide-react';
 import { IoChevronBackOutline } from 'react-icons/io5';
+import { companies_end_point } from '../utils/Constant';
 
 const CompaniesDetails = () => {
   let navigate = useNavigate();
@@ -15,7 +16,7 @@ const CompaniesDetails = () => {
   useEffect(() => {
     let fetchCompany = async () => {
       try {
-        let res = await axios.get(`http://localhost:3000/api/company/get/${companyId}`, { withCredentials: true });
+        let res = await axios.get(`${companies_end_point}/get/${companyId}`, { withCredentials: true });
         if (res.data.success) {
           console.log(res.data.company);
           setCompDetails(res.data.company);

@@ -26,28 +26,6 @@ let CompaniesTable = () => {
   let dispatch = useDispatch();
   useGetAllCompanies();
 
-  // FETCH COMPANIES ON REFRESH
-  useEffect(() => {
-    let fetchCompanies = async () => {
-      try {
-        let res = await axios.get(companies_end_point, {
-          withCredentials: true,
-        });
-
-        if (res.data.success) {
-          dispatch(setCompanies(res.data.companies));
-        }
-      } catch (error) {
-        // toast.error("Failed to load companies");
-        console.log(error);
-      }
-    };
-
-    if (companies.length === 0) {
-      fetchCompanies();
-    }
-  }, [dispatch]);
-
   //  FILTER LOGIC (SAFE)
   useEffect(() => {
     let searchText = searchCompanyByText?.toLowerCase() || "";
